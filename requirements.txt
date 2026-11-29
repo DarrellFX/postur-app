@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.40
+torch
+torchvision
+mediapipe
+opencv-python-headless
+numpy
+pandas
+pillow
