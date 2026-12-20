@@ -8,8 +8,8 @@ Aplikasi web berbasis **Streamlit** dan **PyTorch Deep Learning** untuk mendetek
 
 ---
 
-## 🎯 Fokus Murni Deep Learning
-Pada versi revisi UAS ini, seluruh model *Machine Learning* tradisional telah dihapus. Sistem sepenuhnya berfokus pada **Deep Learning berbasis PyTorch**:
+## 🎯 Arsitektur Deep Learning (PyTorch)
+Sistem klasifikasi postur duduk ini dibangun menggunakan arsitektur **Deep Learning berbasis PyTorch**:
 - **`MultiTaskPoseNet` (`FS_C`, 62 fitur biomekanik):** Residual MLP dengan *BatchNorm1d*, aktivasi *SiLU*, *Dropout*, dan dua *head* keluaran (klasifikasi 3 kelas + regresi bantu sudut CVA).
 - **`CalibratedPoseResMLP` (`FS_Cal`, 86 fitur):** Jaringan Residual terkalibrasi yang memanfaatkan **1–3 foto postur Tegak di awal** untuk menyesuaikan proporsi leher, jarak duduk, dan kemiringan kamera tiap pengguna.
 - **Visual CNN Transfer Learning (PyTorch):** `AlexNet`, `VGG16`, `ResNet18`, `ResNet50`, dan `DenseNet121` sebagai pembanding citra langsung dan visualisasi **Grad-CAM** opsional.
@@ -52,11 +52,11 @@ Pengambilan data dilakukan secara langsung oleh tim dengan protokol **dua kamera
 
 ---
 
-## 🔧 Mengapa Model Sebelumnya Sering Terdeteksi Bungkuk & Solusinya
+## 🔧 Mitigasi Bias Pencahayaan Ruangan & Kalibrasi Postur Awal
 
-1. **Bias Pencahayaan Ruangan pada CNN Mentah:** Pada data latih, 80,6% foto `Tegak` diambil di lab komputer redup, sedangkan 60,9% foto `Bungkuk` diambil di ruangan berdinding putih terang. Model `ResNet50` sebelumnya sering menebak `Bungkuk` saat dipakai di kamar/ruangan terang.
-2. **Solusi — `MultiTaskPoseNet` + `FS_C` (62 Fitur Biomekanik):** Dengan memindahkan deteksi utama ke 62 fitur geometris & *pitch* kepala hasil ekstraksi MediaPipe (ditambah augmentasi *Gaussian Noise*, *Mixup*, dan *auxiliary CVA loss*), prediksi menjadi **kebal terhadap warna dinding dan kecerahan ruangan**.
-3. **Solusi — Kalibrasi Postur Tegak di Awal:** Pengguna cukup mengambil 1–3 foto saat duduk tegak normal sebelum mulai deteksi. Model `CalibratedPoseResMLP` akan menghitung *delta* dan rasio terhadap pose tegak pribadi tersebut sehingga jauh lebih stabil di berbagai ukuran tubuh dan sudut webcam.
+1. **Tantangan Bias Pencahayaan pada CNN Citra Mentah:** Pada data latih, 80,6% foto `Tegak` diambil di lab komputer redup, sedangkan 60,9% foto `Bungkuk` diambil di ruangan berdinding putih terang. Model CNN berbasis piksel mentah seperti `ResNet50` rentan terpengaruh kecerahan latar dinding saat dipakai di ruangan terang.
+2. **Arsitektur Utama — `MultiTaskPoseNet` + `FS_C` (62 Fitur Biomekanik):** Deteksi utama memanfaatkan 62 fitur geometris dan *pitch* kepala hasil ekstraksi MediaPipe Pose Landmarker (dilatih dengan augmentasi *Gaussian Noise*, *Feature Mixup*, dan *auxiliary CVA loss*) sehingga prediksi **kebal terhadap warna dinding dan pencahayaan ruangan**.
+3. **Kalibrasi Postur Tegak di Awal:** Pengguna cukup mengambil 1–3 foto saat duduk tegak normal sebelum mulai deteksi. Model `CalibratedPoseResMLP` menghitung *delta* dan rasio fitur terhadap pose tegak pribadi tersebut sehingga hasil lebih stabil di berbagai tinggi kursi, proporsi tubuh, dan sudut webcam.
 
 ---
 

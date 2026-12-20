@@ -5,7 +5,7 @@ Arsitektur Utama:
 - CalibratedPoseResMLP (PyTorch Multi-Anchor Calibrated ResMLP, FS_Cal 86 fitur setelah kalibrasi)
 - Visual CNN pendamping (ResNet50) opsional hanya untuk visualisasi Grad-CAM.
 
-Keunggulan revisi UAS:
+Fitur utama aplikasi:
 1. Bebas bias warna dinding / pencahayaan ruangan (fitur koordinat MediaPipe ternormalisasi).
 2. Dilengkapi Kalibrasi Postur Tegak di awal (1–3 foto) agar akurasi lebih personal & stabil.
 3. Tab Evaluasi & Metrik Model yang 100% sama dengan notebook Colab & laporan (7 metrik lengkap).
@@ -423,7 +423,7 @@ def tampilkan_hasil_deteksi(img_rgb, base_model, cal_model, ckpt, tampilkan_cam)
 def main():
     st.set_page_config(page_title="Deteksi Postur Bungkuk (Deep Learning)", page_icon="🪑", layout="wide")
     st.title("🪑 Deteksi Postur Bungkuk Pengguna Laptop (Deep Learning)")
-    st.caption("Proyek UAS IS794 Deep Learning — Kelompok 10 (A+) | 100% PyTorch Deep Learning + MediaPipe Pose Landmarker")
+    st.caption("Proyek UAS IS794 Deep Learning — Kelompok 10 (A+) | PyTorch Deep Learning + MediaPipe Pose Landmarker")
 
     if "cal_samples" not in st.session_state:
         st.session_state["cal_samples"] = []
@@ -466,7 +466,7 @@ def main():
     with tab_deteksi:
         st.subheader("Langkah 1 — Kalibrasi Awal Postur Tegak (Sangat Disarankan)")
         st.write(
-            "Model sebelumnya mudah bias ke **Bungkuk / Agak Bungkuk** karena perbedaan warna ruangan dan proporsi tubuh tiap orang. "
+            "Kalibrasi awal menyesuaikan deteksi dengan tinggi kursi, sudut kamera, serta proporsi tubuh dan leher Anda agar hasil prediksi lebih stabil dan akurat. "
             "Duduklah **tegak normal menghadap kamera** lalu simpan **1–3 foto referensi** sebagai patokan pribadi Anda."
         )
 
@@ -508,7 +508,7 @@ def main():
     # ------------------------------------------------------------------ TAB 2
     with tab_eval:
         st.subheader("7 Komponen Evaluasi Model (Sama dengan Kode Colab & Laporan)")
-        st.write("Seluruh angka di bawah ini berasal langsung dari evaluasi **10-Fold Leave-One-Subject-Out (LOSO)** pada model murni **Deep Learning** (tanpa ML tradisional).")
+        st.write("Seluruh angka di bawah ini berasal langsung dari evaluasi **10-Fold Leave-One-Subject-Out (LOSO)** pada model **Deep Learning** berbasis PyTorch.")
 
         df_penj = pd.DataFrame(PENJELASAN_METRIK, columns=["Metrik Evaluasi", "Tujuan / Apa yang Diukur", "Alasan Dipakai pada Kasus Postur FHP"])
         st.dataframe(df_penj, use_container_width=True, hide_index=True)
